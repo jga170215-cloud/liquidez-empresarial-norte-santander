@@ -1,10 +1,10 @@
-# 📊 Análisis de Liquidez y Riesgo de Impago Empresarial en Norte de Santander
+# Análisis de Liquidez y Riesgo de Impago Empresarial en Norte de Santander
 
 ![Estado del Proyecto](https://shields.io)
 ![Herramientas](https://shields.io)
 ![Enfoque](https://shields.io)
 
-## 📌 1. Resumen Ejecutivo y Problema de Negocio
+## 1. Resumen Ejecutivo y Problema de Negocio
 En regiones con alta dinámica fronteriza y volatilidad cambiaria como **Norte de Santander (Colombia)**, la gestión del capital de trabajo es crítica para la supervivencia empresarial. 
 
 Este proyecto tiene como objetivo diagnosticar la capacidad de pago a corto plazo del tejido empresarial formal del departamento, transformando estados financieros públicos en inteligencia de negocios accionable para:
@@ -12,12 +12,12 @@ Este proyecto tiene como objetivo diagnosticar la capacidad de pago a corto plaz
 * **Entidades financieras y cooperativas:** Ajustar modelos de riesgo crediticio regional.
 * **Gerentes y contadores (Benchmarking):** Comparar la liquidez de una empresa frente al promedio de su sector económico.
 
-### 🎯 Pregunta Principal de Investigación (Enfoque SMART)
-> *"¿Qué sectores económicos de las empresas vigiladas por la Supersociedades en Norte de Santander presentan mayor riesgo de iliquidez a corto plazo (Razón Corriente < 1) según los estados financieros reportados bajo NIIF en los últimos periodos fiscales?"*
+### Pregunta Principal de Investigación (Enfoque SMART)
+> *"¿Qué empresas vigiladas por la Supersociedades en Norte de Santander presentan mayor riesgo de iliquidez a corto plazo (Razón Corriente < 1) según los estados financieros reportados bajo NIIF en los últimos periodos fiscales?"*
 
 ---
 
-## 🛠️ 2. Stack Tecnológico y Metodología
+## 2. Stack Tecnológico y Metodología
 Proyecto desarrollado aplicando el flujo de trabajo de **Data Analytics Essentials (Cisco Networking Academy)**:
 
 1. **Extracción y Limpieza (Microsoft Excel):** Descarga, filtrado regional (`NORTE DE SANTANDER`), tratamiento de valores nulos, estandarización de códigos CIIU y validación de ecuaciones contables.
@@ -26,18 +26,18 @@ Proyecto desarrollado aplicando el flujo de trabajo de **Data Analytics Essentia
 
 ---
 
-## 🗄️ 3. Arquitectura de Datos y Fuentes
-* **Fuente oficial:** Sistema Integrado de Información Societaria (SIIS) - Superintendencia de Sociedades de Colombia / Portal de Datos Abiertos.
+## 3. Arquitectura de Datos y Fuentes
+* **Fuente oficial:** Sistema Integrado de Información Societaria (SIIS) - Superintendencia de Sociedades de Colombia.
 * **Tipo de análisis:** Descriptivo y Diagnóstico.
 
 ### Modelo Relacional (Esquema Estrella)
 Se cruzarán tres tablas principales para conectar la liquidez estática con la eficiencia operativa:
 
-* **`DIM_EMPRESAS` (Carátula):** `nit` (PK), `razon_social`, `municipio`, `codigo_ciiu`, `sector_economico`, `grupo_niif`.
-* **`FACT_SITUACION_FINANCIERA` (Balance General):** `nit` (PK/FK), `anio_corte` (PK), `efectivo_equivalentes`, `cuentas_por_cobrar`, `inventarios_corrientes`, `activo_corriente_total`, `pasivo_corriente_total`.
+* **`DIM_EMPRESAS` (Carátula):** `nit` (PK), `ciiu`, `municipio`.
+* **`FACT_SITUACION_FINANCIERA` (Balance General):** `nit` (PK/FK), `efectivo_y_equivalentes`, `cuentas_por_cobrar`, `inventarios`, `activos_totales`, `pasivos_totales`.
 * **`FACT_RESULTADOS_INTEGRAL` (Estado de Resultados):** `nit` (PK/FK), `anio_corte` (PK), `ingresos_ordinarios`, `costo_ventas`, `ganancia_neta`.
 
-### 📐 Métricas Financieras Calculadas
+### Métricas Financieras Calculadas
 * **Capital de Trabajo Neto:** ActivoCorriente-PasivoCorriente
 * **Razón Corriente:** ActivoCorrientePasivoCorriente *(Evalúa la cobertura general de deudas a corto plazo)*
 * **Prueba Ácida:** ActivoCorriente-InventariosPasivoCorriente *(Evalúa la liquidez inmediata sin depender de la venta de mercancía)*
@@ -45,7 +45,7 @@ Se cruzarán tres tablas principales para conectar la liquidez estática con la 
 
 ---
 
-## ⚠️ 4. Alcance y Limitaciones de los Datos
+## 4. Alcance y Limitaciones de los Datos
 Para garantizar el rigor metodológico, se documentan las siguientes limitaciones propias de la fuente:
 1. **Sesgo de tamaño:** Solo reportan empresas que cumplen los topes de vigilancia de Supersociedades (medianas y grandes empresas). No incluye microempresas ni comercio informal.
 2. **Corte estático:** Los saldos reflejan la situación al 31 de diciembre de cada año, sin capturar fluctuaciones de flujo de caja en meses intermedios.
@@ -53,15 +53,15 @@ Para garantizar el rigor metodológico, se documentan las siguientes limitacione
 
 ---
 
-## 🚀 5. Avances y Resultados *(Se actualizará por fases)*
+## 5. Avances y Resultados *(Se actualizará por fases)*
 * [x] **Fase 1 (Planeación):** Definición de pregunta de negocio, métricas NIIF y arquitectura relacional.
-* [ ] **Fase 2 (Excel):** Limpieza y preparación del dataset de Norte de Santander *(En progreso)*.
-* [ ] **Fase 3 (SQL):** Scripts de creación de tablas, `JOINs` y cálculo de ratios financieros.
+* [x] **Fase 2 (Excel):** Limpieza y preparación del dataset de Norte de Santander.
+* [ ] **Fase 3 (SQL):** Scripts de creación de tablas, `JOINs` y cálculo de ratios financieros*(En progreso)*.
 * [ ] **Fase 4 (Tableau):** Publicación del dashboard interactivo y conclusiones ejecutivas.
 
 ---
 
-## 👤 Autor
+## Autor
 **Jessica Gabriela Alexandra Blanco**  
 *Estudiante de Gestión Contable y de Información Financiera | Analista de Datos en formación*  
 🔗 www.linkedin.com/in/jessica-blanco-r3612  | 📧 jga170215@gmail.com
