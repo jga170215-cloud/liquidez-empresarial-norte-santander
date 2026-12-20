@@ -35,7 +35,7 @@ Se cruzarán tres tablas principales para conectar la liquidez estática con la 
 
 * **`DIM_EMPRESAS` (Carátula):** `nit` (PK), `ciiu`, `municipio`.
 * **`FACT_SITUACION_FINANCIERA` (Balance General):** `nit` (PK/FK), `efectivo_y_equivalentes`, `cuentas_por_cobrar`, `inventarios`, `activos_totales`, `pasivos_totales`.
-* **`FACT_RESULTADOS_INTEGRAL` (Estado de Resultados):** `nit` (PK/FK), `anio_corte` (PK), `ingresos_ordinarios`, `costo_ventas`, `ganancia_neta`.
+* **`FACT_RESULTADOS_INTEGRAL` (Estado de Resultados):** `nit` (PK/FK), `ingresos_ordinarios`, `costo_de_ventas`, `ganancia_neta`.
 
 ### Métricas Financieras Calculadas
 * **Capital de Trabajo Neto:** ActivoCorriente-PasivoCorriente
