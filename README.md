@@ -1,64 +1,67 @@
-# Análisis de Liquidez y Riesgo de Impago Empresarial en Norte de Santander
+# Análisis de Liquidez y Riesgo de Impago en Pymes de Norte de Santander (2025)
 
 ![Estado del Proyecto](https://shields.io)
 ![Herramientas](https://shields.io)
 ![Enfoque](https://shields.io)
 
-## 1. Resumen Ejecutivo y Problema de Negocio
-En regiones con alta dinámica fronteriza y volatilidad cambiaria como **Norte de Santander (Colombia)**, la gestión del capital de trabajo es crítica para la supervivencia empresarial. 
+1. Resumen Ejecutivo y Problema de Negocio
 
-Este proyecto tiene como objetivo diagnosticar la capacidad de pago a corto plazo del tejido empresarial formal del departamento, transformando estados financieros públicos en inteligencia de negocios accionable para:
-* **Proveedores y distribuidores:** Evaluar el riesgo antes de otorgar ventas a crédito (cartera comercial).
-* **Entidades financieras y cooperativas:** Ajustar modelos de riesgo crediticio regional.
-* **Gerentes y contadores (Benchmarking):** Comparar la liquidez de una empresa frente al promedio de su sector económico.
+En regiones con alta dinámica fronteriza y volatilidad cambiaria como Norte de Santander (Colombia), la gestión del capital de trabajo es crítica para la supervivencia de las Pequeñas y Medianas Empresas (Pymes), que suelen tener menor margen de maniobra financiera que las grandes corporaciones.
+Este proyecto diagnostica la capacidad de pago a corto plazo de las Pymes formales del departamento en el periodo fiscal 2025, transformando estados financieros públicos en inteligencia de negocios accionable para:
+• Proveedores y distribuidores: Evaluar el riesgo de impago antes de otorgar ventas a crédito (cartera comercial) a Pymes locales.
+• Entidades financieras y cooperativas: Ajustar modelos de riesgo crediticio enfocados en el segmento Pyme regional.
+• Gerentes y contadores (Benchmarking): Comparar la liquidez de una Pyme frente al promedio de su sector económico (CIIU).
 
-### Pregunta Principal de Investigación (Enfoque SMART)
-> *"¿Qué empresas vigiladas por la Supersociedades en Norte de Santander presentan mayor riesgo de iliquidez a corto plazo (Razón Corriente < 1) según los estados financieros reportados bajo NIIF en los últimos periodos fiscales?"*
+Pregunta Principal de Investigación (Enfoque SMART)
 
----
+"¿Qué Pymes vigiladas por la Supersociedades en Norte de Santander presentan mayor riesgo de iliquidez a corto plazo (Razón Corriente < 1) según los estados financieros reportados bajo NIIF para el periodo fiscal 2025?"
 
-## 2. Stack Tecnológico y Metodología
-Proyecto desarrollado aplicando el flujo de trabajo de **Data Analytics Essentials (Cisco Networking Academy)**:
+2. Stack Tecnológico y Metodología
 
-1. **Extracción y Limpieza (Microsoft Excel):** Descarga, filtrado regional (`NORTE DE SANTANDER`), tratamiento de valores nulos, estandarización de códigos CIIU y validación de ecuaciones contables.
-2. **Modelado y Consulta (SQL):** Creación de un modelo relacional uniendo tres reportes financieros mediante llaves compuestas (`NIT` + `Año`) para el cálculo automatizado de indicadores.
-3. **Visualización y Storytelling (Tableau Public):** Diseño de un dashboard interactivo para explorar la liquidez por municipio, sector económico y tamaño de empresa.
+Proyecto desarrollado aplicando el flujo de trabajo de Data Analytics Essentials (Cisco Networking Academy):
+1. Extracción y Limpieza (Microsoft Excel): Descarga, filtrado regional (NORTE DE SANTANDER) y segmentación por tamaño empresarial (Pymes), tratamiento de valores nulos, estandarización de códigos CIIU y validación de ecuaciones contables.
+2. Modelado y Consulta (SQL / SQLite): Creación de un modelo relacional uniendo tres informes financieros mediante la llave primaria (NIT) para el cálculo automatizado de indicadores y clasificación de niveles de riesgo.
+3. Visualización y Storytelling (Tableau Public): Diseño de un tablero interactivo para explorar la liquidez de las Pymes por municipio y sector económico.
 
----
+3. Arquitectura de Datos y Fuentes
 
-## 3. Arquitectura de Datos y Fuentes
-* **Fuente oficial:** Sistema Integrado de Información Societaria (SIIS) - Superintendencia de Sociedades de Colombia.
-* **Tipo de análisis:** Descriptivo y Diagnóstico.
+• Fuente oficial: Sistema Integrado de Información Societaria (SIIS) - Superintendencia de Sociedades de Colombia (Corte 2025).
+• Tipo de análisis: Descriptivo y Diagnóstico.
 
-### Modelo Relacional (Esquema Estrella)
-Se cruzarán tres tablas principales para conectar la liquidez estática con la eficiencia operativa:
+Modelo Relacional (Esquema Estrella)
 
-* **`DIM_EMPRESAS` (Carátula):** `nit` (PK), `ciiu`, `municipio`.
-* **`FACT_SITUACION_FINANCIERA` (Balance General):** `nit` (PK/FK), `efectivo_y_equivalentes`, `cuentas_por_cobrar`, `inventarios`, `activos_totales`, `pasivos_totales`.
-* **`FACT_RESULTADOS_INTEGRAL` (Estado de Resultados):** `nit` (PK/FK), `ingresos_ordinarios`, `costo_de_ventas`, `ganancia_neta`.
+Se cruzan tres tablas principales para conectar la liquidez estática con la eficiencia operativa de cada Pyme:
+• caratula (Dimensión Empresas): nit (PK), ciiu, municipio.
+• datoslimpios210030 (Estado de Situación Financiera): nit (PK/FK), efectivo_y_equivalentes, cuentas_por_cobrar, inventarios, activos_corrientes, pasivos_corrientes.
+• datoslimpios310030 (Estado de Resultados Integral): nit (PK/FK), ingresos_ordinarios, costo_de_ventas, ganancia_neta.
 
-### Métricas Financieras Calculadas
-* **Capital de Trabajo Neto:** ActivoCorriente-PasivoCorriente
-* **Razón Corriente:** ActivoCorrientePasivoCorriente *(Evalúa la cobertura general de deudas a corto plazo)*
-* **Prueba Ácida:** ActivoCorriente-InventariosPasivoCorriente *(Evalúa la liquidez inmediata sin depender de la venta de mercancía)*
-* **Rotación de Inventarios (Días):** InventariosCostodeVentas365 *(Diagnostica si la iliquidez se debe a mercancía estancada)*
+Métricas Financieras Calculadas
 
----
+Indicador	Fórmula Contable	Propósito Analítico
+Capital de Trabajo Neto
+	\(\text{Activo Corriente} - \text{Pasivo Corriente}\)	Mide el excedente operativo en pesos para cubrir deudas a corto plazo.
+Razón Corriente
+	\(\frac{\text{Activo\ Corriente}}{\text{Pasivo\ Corriente}}\)	Evalúa la cobertura general de obligaciones a corto plazo.
+Prueba Ácida
+	\(\frac{\text{Activo\ Corriente}-\text{Inventarios}}{\text{Pasivo\ Corriente}}\)	Mide la liquidez inmediata sin depender de la venta de mercancía.
+Rotación de Inventarios (Días)
+	\(\left(\frac{\text{Inventarios}}{\text{Costo de Ventas}}\right) \times 365\)	Diagnostica si la iliquidez se debe a mercancía estancada.
 
-## 4. Alcance y Limitaciones de los Datos
-Para garantizar el rigor metodológico, se documentan las siguientes limitaciones propias de la fuente:
-1. **Sesgo de tamaño:** Solo reportan empresas que cumplen los topes de vigilancia de Supersociedades (medianas y grandes empresas). No incluye microempresas ni comercio informal.
-2. **Corte estático:** Los saldos reflejan la situación al 31 de diciembre de cada año, sin capturar fluctuaciones de flujo de caja en meses intermedios.
-3. **Vencimientos internos:** El Pasivo Corriente agrupa obligaciones menores a 12 meses sin detallar qué porcentaje es exigible de inmediato (ej. 15 días) frente a plazos mayores.
+Métricas Financieras CalculadasExportar a Hojas de cálculo
 
----
+4. Alcance y Limitaciones de los Datos
 
-## 5. Avances y Resultados *(Se actualizará por fases)*
-* [x] **Fase 1 (Planeación):** Definición de pregunta de negocio, métricas NIIF y arquitectura relacional.
-* [x] **Fase 2 (Excel):** Limpieza y preparación del dataset de Norte de Santander.
-* [ ] **Fase 3 (SQL):** Scripts de creación de tablas, `JOINs` y cálculo de ratios financieros*(En progreso)*.
-* [ ] **Fase 4 (Tableau):** Publicación del dashboard interactivo y conclusiones ejecutivas.
+Para garantizar el rigor metodológico y contable, se documentan las siguientes limitaciones propias de la fuente:
+• Segmentación exclusiva a Pymes vigiladas: El análisis excluye a las grandes empresas (cuyas estructuras de capital distorsionarían los promedios regionales) y a las microempresas o comercios informales que no cumplen topes de reporte ante Supersociedades.
+• Corte estático (2025): Los saldos reflejan la situación al 31 de diciembre de 2025, sin capturar fluctuaciones de flujo de caja en meses intermedios.
+• Vencimientos internos: El Pasivo Corriente agrupa obligaciones menores a 12 meses sin detallar qué porcentaje es exigible de inmediato (ej. 15 días) frente a plazos mayores.
 
+5. Avances y Hoja de Ruta
+
+• [x] Fase 1 (Planeación): Definición de pregunta de negocio, métricas NIIF y arquitectura relacional enfocada en Pymes.
+• [x] Fase 2 (Excel): Limpieza, filtrado de Pymes y validación contable del dataset de Norte de Santander (2025).
+• [x] Fase 3 (SQL): Scripts de JOIN, protección contra divisiones por cero (NULLIF), cálculo de ratios financieros y categorización de riesgo.
+• [ ] Fase 4 (Tableau): Publicación del tablero interactivo y conclusiones ejecutivas (En progreso).
 ---
 
 ## Autor
