@@ -1,0 +1,43 @@
+SELECT 
+    2025 AS anio_fiscal,
+    c.nit,
+    c.ciiu,
+    c.municipio,
+    
+    -- Cuentas base del Balance General (210030) renombradas a su nombre completo
+    b.efectivo_y_equiv AS efectivo_y_equivalentes,
+    b.cuentas_por_cobr AS cuentas_por_cobrar,
+    b.inventarios,
+    b.activos_corrient AS activos_corrientes,
+    b.pasivos_corrient AS pasivos_corrientes,
+    
+    -- Cuentas base del Estado de Resultados (310030) renombradas a su nombre completo
+    r.ingresos_ordinar AS ingresos_ordinarios,
+    r.costo_de_ventas,
+    r.ganancia_neta,
+    
+    -- 1. Capital de Trabajo Neto
+    (b.activos_corrient - b.pasivos_corrient) AS capital_trabajo_neto,
+    
+    -- 2. Razón Corriente
+    ROUND(CAST(b.activos_corrient AS FLOAT) / NULLIF(b.pasivos_corrient, 0), 2) AS razon_corriente,
+    
+    -- 3. Prueba Ácida
+    ROUND(CAST((b.activos_corrient - b.inventarios) AS FLOAT) / NULLIF(b.pasivos_corrient, 0), 2) AS prueba_acida,
+    
+    -- 4. Rotación de Inventarios en Días
+    ROUND((CAST(b.inventarios AS FLOAT) / NULLIF(r.costo_de_ventas, 0)) * 365, 1) AS rotacion_inventarios_dias,
+    
+    -- Clasificación automática de Riesgo de Iliquidez
+    CASE 
+        WHEN b.pasivos_corrient = 0 OR b.pasivos_corrient IS NULL THEN 'Sin Pasivo Corriente'
+        WHEN (CAST(b.activos_corrient AS FLOAT) / b.pasivos_corrient) < 1.0 THEN 'Alto Riesgo (Razon < 1)'
+        WHEN (CAST(b.activos_corrient AS FLOAT) / b.pasivos_corrient) BETWEEN 1.0 AND 1.5 THEN 'Riesgo Moderado (1.0 - 1.5)'
+        ELSE 'Liquidez Saludable (> 1.5)'
+    END AS nivel_riesgo_liquidez
+
+FROM caratula AS c
+INNER JOIN datoslimpios210030 AS b 
+    ON c.nit = b.nit
+INNER JOIN datoslimpios310030 AS r 
+    ON c.nit = r.nit;
